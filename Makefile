@@ -39,6 +39,8 @@ dtboimg: b
 verify: dtboimg
 	python3 -B $(ROOT)/scripts/check_hygiene.py
 	@test -s $(B)/b/$(BVER)/base.dtb && test -s $(B)/dtbo-$(BVER).img
+	python3 -B -c 'import glob; p=sorted(glob.glob("patches/**/*.patch", recursive=True)); assert len(p)>=6; [(_ for _ in ()).throw(AssertionError(f)) for f in p if "--- a/" not in open(f).read()]'
+	bash -n scripts/build-kernel.sh scripts/build-extmod.sh anykernel3/anykernel.sh anykernel3/scripts/dijun_ak3_boot_guard.sh
 	@echo "DT_VERIFY_PASS bver=$(BVER) dtbo_bytes=$$(wc -c < $(B)/dtbo-$(BVER).img)"
 
 clean:

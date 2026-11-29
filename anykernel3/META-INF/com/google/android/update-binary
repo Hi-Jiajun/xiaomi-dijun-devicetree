@@ -1,0 +1,27 @@
+#!/sbin/sh
+# SPDX-License-Identifier: MIT
+# Pure POSIX / Toybox AnyKernel3-compatible installer entry for dijun (Xiaomi 15S Pro / XRING O1)
+set -eu
+
+OUTFD="${2:-1}"
+ZIPFILE="${3:-}"
+DRY_RUN="${FORCE_DRY_RUN:-0}"
+
+ui_print() {
+    if [ "$OUTFD" = "1" ] || [ ! -e "/proc/self/fd/$OUTFD" ]; then
+        printf '%s\n' "$1"
+    else
+        printf 'ui_print %s\nui_print\n' "$1" > "/proc/self/fd/$OUTFD"
+    fi
+}
+
+AK_WORK="${AK3_WORK_DIR:-/tmp/anykernel_dijun}"
+mkdir -p "$AK_WORK"
+
+if [ -n "$ZIPFILE" ] && [ -f "$ZIPFILE" ]; then
+    unzip -o "$ZIPFILE" -d "$AK_WORK" >/dev/null
+fi
+
+[ -f "$AK_WORK/anykernel.sh" ] || { ui_print "ERROR: anykernel.sh missing"; exit 1; }
+export AK_WORK DRY_RUN OUTFD
+/bin/sh "$AK_WORK/anykernel.sh"
