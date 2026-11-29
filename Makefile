@@ -5,7 +5,7 @@ ROOT  := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 B     := $(ROOT)/build
 BVER  ?= 6.18.21-os4.0.5.0
 DTC   ?= dtc
-B_VERS := 6.18.21-os4.0.5.0
+B_VERS := 6.18.21-os4.0.0.19 6.18.21-os4.0.4.0 6.18.21-os4.0.5.0
 
 B_BASES := $(foreach v,$(B_VERS),$(B)/b/$(v)/base.dtb)
 B_DTBO_SRCS := $(foreach v,$(B_VERS),$(sort $(wildcard $(ROOT)/dts-reconstructed/$(v)/dtbo/*.dts)))
