@@ -1,0 +1,22 @@
+name: DeviceTree Build & Hygiene CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install DeviceTree Compiler
+        run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc make python3
+      - name: Run Hygiene & DCO Gate
+        run: python3 scripts/check_hygiene.py
+      - name: Compile & Verify DeviceTree Targets
+        run: make verify && make clean
