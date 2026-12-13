@@ -25,7 +25,7 @@ Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XR
 
 ## 2. Board Overlay Map (`dtbo/entry00..07.dts`)
 
-On Xiaomi 15S Pro (`hwid.project_name=dijun`, `hwid.hwid_value=0x90F0008`), the bootloader matches **Entry 05** (`id=0x090f0000`, `model = "XiaoMi Xring_o1 O2S PHONE"`, `compatible = "XiaoMi,Xring_o1-o2s-phone"`).
+On Xiaomi 15S Pro (`hwid.project_name=dijun`, `hwid.hwid_value=0x90F0008`), the bootloader matches **Entry 05** (`entry05_id090f0000_rev0.dts`, `id=0x090f0000`, `model = "XiaoMi Xring_o1 O2S PHONE"`, `compatible = "XiaoMi,Xring_o1-o2s-phone"`).
 
 ---
 
