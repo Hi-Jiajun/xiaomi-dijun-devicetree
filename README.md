@@ -14,7 +14,7 @@ Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XR
 | **`hyperos-2-6.6-oss`** | Xiaomi HyperOS 2 (`Android 15 V` OSS) | Linux `6.6.30-android15` | Standalone-buildable modular `XRING O1` SoC `.dtsi` & board overlays derived from official [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss) |
 | **`hyperos-3-6.6`** | Xiaomi HyperOS 3 (`OS3.0.304.0`) | Linux `6.6.118-android15-4k` | Lossless reconstructed `OS3` `base.dts` + all 8 `dtbo/entry00..07.dts` sources |
 | **`hyperos-4-6.18`** | Xiaomi HyperOS 4 (`OS4.0.0.19 ~ 4.0.5.0`) | Linux `6.18.21` / `6.18.32-4k` | All three `OS4` revisions (`4.0.0.19`, `4.0.4.0`, `4.0.5.0`), stock GKI KMI `.config` files, and `symvers/` |
-| **`custom-6.18`** | Custom Self-Built Kernel Stack | Linux `6.18.32 -> 6.18.65` | Derived from `hyperos-4-6.18`: adds KMI-safe `6.18.65` LTS backports, `LZ4P-Ultra v3.3.1` ZRAM/EROFS acceleration, `ARMv9.2-A + ThinLTO`, `Dijun-BBG` block guard, and pure-text `AnyKernel3` template |
+| **`custom-6.18`** | Custom Self-Built Kernel Stack | Linux `6.18.32 -> 6.18.65` | Derived from `hyperos-4-6.18`: adds KMI-safe `6.18.65` LTS backports, `LZ4P-Ultra v3.3.1` ZRAM/EROFS acceleration, `ARMv9.2-A + ThinLTO`, `Dijun-BBG` block guard, standalone `dt-bindings`, and pure-text `AnyKernel3` template |
 
 ## Board Overlay Map (`dtbo/entry00..07.dts`)
 
@@ -31,7 +31,7 @@ make verify     # Run hygiene gate + full DTB/DTBO build verification
 ## Official & Downstream Ecosystem Links
 
 - **Official Xiaomi GPL Kernel Source (`OS2 / 6.6.30`)**: [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss)
-- **HarmonyOS / OpenHarmony Kernel Adaptation (`UniOHOS`)**: [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) (consumes this repository as its upstream DeviceTree baseline)
+- **OpenHarmony / HarmonyOS Kernel Adaptation (`UniOHOS`)**: [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) (consumes this repository as its upstream DeviceTree baseline)
 - **GKI ABI / KMI / DTB Toolkit**: [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)
 
 ## License
