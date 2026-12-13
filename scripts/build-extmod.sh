@@ -12,7 +12,7 @@
 #      .gnu.linkonce.this_module==0x680、ARM64 GOT 重定位==0、abi-gate.py 0 漂移）。
 #
 # 用法：
-#   CLANG_BIN=<clang-r584948c/bin> scripts/build-extmod.sh \
+#   CLANG_BIN=<llvm/bin> scripts/build-extmod.sh \
 #     --kernel-src <6.18.32 源码树> --mod-src <模块源码目录> --out <输出目录> \
 #     [--baseline os4.0.5.0|os4.0.4.0] [--profile pure|os4-ultra|hmos-opt4] \
 #     [--vendor-symvers] [--extra-symvers <file>]... \
@@ -65,7 +65,7 @@ done
 [ -n "$KERNEL_SRC" ] && [ -d "$KERNEL_SRC" ] || { echo "需要有效 --kernel-src <目录>" >&2; exit 2; }
 [ -n "$MOD_SRC" ] && [ -d "$MOD_SRC" ] || { echo "需要有效 --mod-src <目录>" >&2; exit 2; }
 [ -n "$OUT" ] || { echo "需要 --out <输出目录>" >&2; exit 2; }
-[ -n "${CLANG_BIN:-}" ] && [ -x "$CLANG_BIN/clang" ] || { echo "需要环境变量 CLANG_BIN=<clang-r584948c/bin>" >&2; exit 2; }
+[ -n "${CLANG_BIN:-}" ] && [ -x "$CLANG_BIN/clang" ] || { echo "需要环境变量 CLANG_BIN=<llvm/bin>" >&2; exit 2; }
 if [ -n "$SIGN_KEY" ] || [ -n "$SIGN_CERT" ]; then
     [ -r "$SIGN_KEY" ] && [ -r "$SIGN_CERT" ] || { echo "--sign-key 与 --sign-cert 必须同时有效" >&2; exit 2; }
 fi
@@ -131,7 +131,7 @@ else
     export PATH="$CLANG_BIN:$PATH"
 fi
 
-TMP_BASE="${TMPDIR:-${XDG_CACHE_HOME:-$HOME/.cache}/dsh-tmp}"
+TMP_BASE="${TMPDIR:-${XDG_CACHE_HOME:-$HOME/.cache}/uniohos-tmp}"
 mkdir -p "$TMP_BASE"
 WORK=$(mktemp -d -p "$TMP_BASE" extmod-sdk.XXXXXX)
 cleanup() {
