@@ -18,14 +18,14 @@
 | **`main`** *(默认)* | 小米澎湃 OS 4（`OS4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | 现役 `OS4.0.5.0` 纯文本设备树（`dts-current`）、`dt-bindings/xring/`、KMI `.symvers` 与 19 模块拓扑契约 |
 | **`hyperos-2-6.6-oss`** | 小米澎湃 OS 2（`Android 15 V` 官方开源） | Linux `6.6.30-android15` | 整理自小米官方开源仓 [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss) 的完整模块化 `O1` SoC `.dtsi` 与板级 overlay（固化构建头，免 Bazel/内核树直接 `make`） |
 | **`hyperos-3-6.6`** | 小米澎湃 OS 3（`OS3.0.304.0`） | Linux `6.6.118-android15-4k` | `OS3` 无损还原纯文本 `base.dts` 与全 8 枚 `dtbo/entry00..07.dts` 源码 |
-| **`hyperos-4-6.18`** | 小米澎湃 OS 4（`OS4.0.0.19 ~ 4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | `OS4` 三小版演进纯文本设备树、原厂 GKI KMI `.config` 与 `symvers/` 符号基线 |
+| **`hyperos-4-6.18`** | 小米澎湃 OS 4（`OS4.0.0.19 ~ 4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | 完整收录 `OS4` 三个小版本（`4.0.0.19`、`4.0.4.0`、`4.0.5.0`）纯文本设备树、原厂 GKI KMI `.config` 与 `symvers/` 符号基线 |
 | **`custom-6.18`** | 自编通用增强内核分支 | Linux `6.18.32 -> 6.18.65` | 派生自 `hyperos-4-6.18`：收录 `6.18.65` KMI 零漂移回移、`LZ4P-Ultra v3.3.1` ZRAM/EROFS 加速、`ARMv9.2-A + ThinLTO`、`Dijun-BBG` 护盘锁、独立 `dt-bindings` 与纯文本 `AnyKernel3` 模板 |
 
 ---
 
 ## 2. 板级 DTBO 命中关系
 
-小米 15S Pro 真机（`hwid.project_name=dijun`，`hwid.hwid_value=0x90F0008`）由引导加载器匹配 **Entry 05**（`entry05_id090f0000_rev0.dts`，`model = "XiaoMi Xring_o1 O2S PHONE"`，`compatible = "XiaoMi,Xring_o1-o2s-phone"`）。
+小米 15S Pro 真机（`hwid.project_name=dijun`，`hwid.hwid_value=0x90F0008`）由引导加载器匹配 **Entry 05**（`entry05_id090f0000_rev0.dts`，`id=0x090f0000`，`model = "XiaoMi Xring_o1 O2S PHONE"`，`compatible = "XiaoMi,Xring_o1-o2s-phone"`）。
 
 ---
 
