@@ -12,9 +12,9 @@
 | :--- | :--- | :--- | :--- |
 | **`main`** *(默认)* | 小米澎湃 OS 4（`OS4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | 现役 `OS4.0.5.0` 纯文本设备树（`dts-current`）、`dt-bindings/xring/`、KMI `.symvers` 与 19 模块拓扑契约 |
 | **`hyperos-2-6.6-oss`** | 小米澎湃 OS 2（`Android 15 V` 官方开源） | Linux `6.6.30-android15` | 整理自小米官方开源仓 [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss) 的完整模块化 `O1` SoC `.dtsi` 与板级 overlay（固化构建头，免 Bazel/内核树直接 `make`） |
-| **`hyperos-3-6.6`** | 小米澎湃 OS 3（`OS3.0.304.0`） | Linux `6.6.118-android15-4k` | `OS3` 无损还原纯文本 `base.dts` 与全 8 枚 `dtbo/entry00..07.dts` |
+| **`hyperos-3-6.6`** | 小米澎湃 OS 3（`OS3.0.304.0`） | Linux `6.6.118-android15-4k` | `OS3` 无损还原纯文本 `base.dts` 与全 8 枚 `dtbo/entry00..07.dts` 源码 |
 | **`hyperos-4-6.18`** | 小米澎湃 OS 4（`OS4.0.0.19 ~ 4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | `OS4` 三小版演进纯文本设备树、原厂 GKI KMI `.config` 与 `symvers/` 符号基线 |
-| **`custom-6.18`** | 自编通用增强内核分支 | Linux `6.18.32 -> 6.18.65` | 派生自 `hyperos-4-6.18`：收录 `6.18.65` KMI 零漂移回移、`LZ4P-Ultra v3.3.1` ZRAM/EROFS 加速、`ARMv9.2-A + ThinLTO`、`Dijun-BBG` 护盘锁与纯文本 `AnyKernel3` 模板 |
+| **`custom-6.18`** | 自编通用增强内核分支 | Linux `6.18.32 -> 6.18.65` | 派生自 `hyperos-4-6.18`：收录 `6.18.65` KMI 零漂移回移、`LZ4P-Ultra v3.3.1` ZRAM/EROFS 加速、`ARMv9.2-A + ThinLTO`、`Dijun-BBG` 护盘锁、独立 `dt-bindings` 与纯文本 `AnyKernel3` 模板 |
 
 ## 板级 DTBO 命中关系
 
@@ -31,7 +31,7 @@ make verify     # 执行合规门禁与 DTB/DTBO 完整编译校验
 ## 官方上游与关联仓库
 
 - **小米官方 GPL 开源内核仓库（`OS2 / 6.6.30`）**：[`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss)
-- **UniOHOS 社区 HarmonyOS 特化内核仓**：[`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)（以本仓库作为上游基础设备树源）
+- **UniOHOS 社区 OpenHarmony / HarmonyOS 特化内核仓**：[`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)（以本仓库作为上游基础设备树源）
 - **GKI ABI / KMI / DTB 纯 Python 工具箱**：[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)
 
 ## 开源许可
