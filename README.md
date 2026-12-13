@@ -2,11 +2,16 @@
 
 # Xiaomi 15S Pro (`dijun` / `XRING O1`) Pure-Source DeviceTree & Kernel Support
 
-Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XRING O1` (`O1 ASIC`, model `25042PN24C`) `dt-bindings` headers, GKI 6.18 KMI symbol references, and custom kernel patch stack across Xiaomi HyperOS 2, HyperOS 3, and HyperOS 4.
+[![CI](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree/actions/workflows/ci.yml/badge.svg)](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/Hi-Jiajun/xiaomi-dijun-devicetree?include_prereleases&label=Release)](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree/releases) [![License: GPL-2.0-only](https://img.shields.io/badge/License-GPL--2.0--only-2563eb)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/devices/xiaomi-dijun)
 
+> **Official Documentation**: [Xiaomi 15S Pro (`dijun`) Device Guide — UniOHOS Docs Portal](https://uniohos.github.io/docs/devices/xiaomi-dijun)  
 > **Zero Proprietary Binaries**: Zero extracted `.dtb`, `.dtbo`, `.ko`, or firmware binaries are stored in this repository. All targets compile directly from human-readable `.dts` / `.dtsi` / `.dtso` sources via standard `dtc`.
 
-## Branch & Firmware Generation Matrix
+Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XRING O1` (`O1 ASIC`, model `25042PN24C`) `dt-bindings` headers, GKI 6.18 KMI symbol references, and custom kernel patch stack across Xiaomi HyperOS 2, HyperOS 3, and HyperOS 4.
+
+---
+
+## 1. Branch & Firmware Generation Matrix
 
 | Branch | Official Firmware / OS Generation | Kernel Version | Scope |
 | :--- | :--- | :--- | :--- |
@@ -16,11 +21,15 @@ Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XR
 | **`hyperos-4-6.18`** | Xiaomi HyperOS 4 (`OS4.0.0.19 ~ 4.0.5.0`) | Linux `6.18.21` / `6.18.32-4k` | All three `OS4` revisions (`4.0.0.19`, `4.0.4.0`, `4.0.5.0`), stock GKI KMI `.config` files, and `symvers/` |
 | **`custom-6.18`** | Custom Self-Built Kernel Stack | Linux `6.18.32 -> 6.18.65` | Derived from `hyperos-4-6.18`: adds KMI-safe `6.18.65` LTS backports, `LZ4P-Ultra v3.3.1` ZRAM/EROFS acceleration, `ARMv9.2-A + ThinLTO`, `Dijun-BBG` block guard, standalone `dt-bindings`, and pure-text `AnyKernel3` template |
 
-## Board Overlay Map (`dtbo/entry00..07.dts`)
+---
+
+## 2. Board Overlay Map (`dtbo/entry00..07.dts`)
 
 On Xiaomi 15S Pro (`hwid.project_name=dijun`, `hwid.hwid_value=0x90F0008`), the bootloader matches **Entry 05** (`id=0x090f0000`, `model = "XiaoMi Xring_o1 O2S PHONE"`, `compatible = "XiaoMi,Xring_o1-o2s-phone"`).
 
-## Quick Build & Verification
+---
+
+## 3. Quick Start (30-Second Build & Verification)
 
 ```bash
 make b          # Compile base.dtb + all 8 entry*.dtbo overlays
@@ -28,12 +37,19 @@ make dtboimg    # Pack build/dtbo-6.18.21-os4.0.5.0.img via tools/mkdtboimg.py
 make verify     # Run hygiene gate + full DTB/DTBO build verification
 ```
 
-## Official & Downstream Ecosystem Links
+---
 
+## 4. Official & Downstream Ecosystem Links
+
+- **UniOHOS Documentation Portal**: [Xiaomi 15S Pro (`dijun`) Device Guide](https://uniohos.github.io/docs/devices/xiaomi-dijun)
 - **Official Xiaomi GPL Kernel Source (`OS2 / 6.6.30`)**: [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss)
 - **OpenHarmony / HarmonyOS Kernel Adaptation (`UniOHOS`)**: [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) (consumes this repository as its upstream DeviceTree baseline)
 - **GKI ABI / KMI / DTB Toolkit**: [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)
 
-## License
+---
 
-DeviceTree sources, `include/dt-bindings/`, and kernel patches are licensed under `GPL-2.0-only` ([`LICENSE`](LICENSE)). Standalone build/packaging scripts (`tools/`, `scripts/`, `Makefile`) are licensed under `MIT` ([`LICENSE-MIT`](LICENSE-MIT)).
+## 5. License & Compliance
+
+- DeviceTree sources, `include/dt-bindings/`, and kernel patches are licensed under `GPL-2.0-only` ([`LICENSE`](LICENSE)). Standalone build/packaging scripts (`tools/`, `scripts/`, `Makefile`) are licensed under `MIT` ([`LICENSE-MIT`](LICENSE-MIT)).
+- **Compliance & Contributing**: Pure-source only (zero extracted `.dtb`/`.dtbo`/firmware blobs); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md).
+- **Non-Affiliation**: Independent open-source project, not affiliated with Xiaomi Corporation or any silicon vendor; hardware identifiers are used strictly for device compatibility.
