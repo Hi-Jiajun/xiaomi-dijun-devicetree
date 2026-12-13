@@ -2,4 +2,4 @@
 
 # Pure-Text AnyKernel3 Packaging Template
 
-Pure-shell packaging template (`pack-ak3.py`) with slot/vermagic safety checks for flashing custom-built `Image` on unlocked `dijun` devices (zero prebuilt binaries included).
+Pure-shell packaging template (`pack-ak3.py`) with slot/vermagic safety checks (zero prebuilt binaries).

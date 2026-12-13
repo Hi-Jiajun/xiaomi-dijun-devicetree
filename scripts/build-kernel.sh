@@ -8,7 +8,7 @@
 #   - hmos-opt4 : HarmonyOS NEXT 专属增强内核（需检出 main）
 #
 # 用法：
-#   CLANG_BIN=<clang-r584948c/bin> RUSTC=<rustc> RUST_LIB_SRC=<rustlib/src/rust/library> \
+#   CLANG_BIN=<llvm/bin> RUSTC=<rustc> RUST_LIB_SRC=<rustlib/src/rust/library> \
 #   BINDGEN=<bindgen> scripts/build-kernel.sh \
 #     --source <clean aosp 6.18 tree copy> --out <build dir> \
 #     [--profile stock-abi|os4-ultra|hmos-opt4] \
