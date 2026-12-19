@@ -131,7 +131,7 @@ else
     export PATH="$CLANG_BIN:$PATH"
 fi
 
-TMP_BASE="${TMPDIR:-${XDG_CACHE_HOME:-$HOME/.cache}/uniohos-tmp}"
+TMP_BASE="${TMPDIR:-${XDG_CACHE_HOME:-$HOME/.cache}/paeonia-tmp}"
 mkdir -p "$TMP_BASE"
 WORK=$(mktemp -d -p "$TMP_BASE" extmod-sdk.XXXXXX)
 cleanup() {
