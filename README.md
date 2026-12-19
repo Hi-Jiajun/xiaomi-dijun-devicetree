@@ -29,7 +29,7 @@ On Xiaomi 15S Pro (`hwid.project_name=dijun`, `hwid.hwid_value=0x90F0008`), the 
 
 ---
 
-## 3. Quick Start (30-Second Build & Verification)
+## 3. Quick Start (Build & Verification)
 
 ```bash
 make b          # Compile base.dtb + all 8 entry*.dtbo overlays
