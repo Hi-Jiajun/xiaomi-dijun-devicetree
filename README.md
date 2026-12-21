@@ -21,6 +21,10 @@ Platform-neutral, pure-UTF-8 Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `XR
 | **`hyperos-4-6.18`** | Xiaomi HyperOS 4 (`OS4.0.0.19 ~ 4.0.5.0`) | Linux `6.18.21` / `6.18.32-4k` | All three `OS4` revisions (`4.0.0.19`, `4.0.4.0`, `4.0.5.0`), stock GKI KMI `.config` files, and `symvers/` |
 | **`custom-6.18`** | Custom Self-Built Kernel Stack | Linux `6.18.32 -> 6.18.67-4k` LTS | Derived from `hyperos-4-6.18`: includes `6.18.32 -> 6.18.65` upstream backport reference (`patches/00-upstream-lts/`) and evolved to `Linux 6.18.67-4k` LTS (`KMI_GENERATION=6`, `O1_Xhee2KVM`, `rust_binder.ko`), `LZ4P-Ultra` ZRAM/EROFS acceleration, `ARMv9.2-A + ThinLTO`, block guard, standalone `dt-bindings`, and pure-text `AnyKernel3` template |
 
+> **Branch Provenance Distinction**:
+> - **Official `MiCode` GPL-2.0 Source-Derived Branch** (orphan history): `hyperos-2-6.6-oss` originates directly from [`MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss).
+> - **Clean Hardware Topology / Reconstructed DTS Branches** (for user-owned devices): `main` (default), `hyperos-3-6.6` (orphan history), `hyperos-4-6.18` (shares merge-base `9315087` with `main`), and `custom-6.18` (shares merge-base `9315087` with `main`, derived from `hyperos-4-6.18`). See [`NOTICE`](NOTICE) for full branch lineage and header copyright attributions.
+
 ---
 
 ## 2. Board Overlay Map (`dtbo/entry00..07.dts`)
@@ -50,6 +54,6 @@ make verify     # Run hygiene gate + full DTB/DTBO build verification
 
 ## 5. License & Compliance
 
-- DeviceTree sources, `include/dt-bindings/`, and kernel patches are licensed under `GPL-2.0-only` ([`LICENSE`](LICENSE)). Standalone build/packaging scripts (`tools/`, `scripts/`, `Makefile`) are licensed under `MIT` ([`LICENSE-MIT`](LICENSE-MIT)).
+- DeviceTree sources, `include/dt-bindings/`, and kernel patches are licensed under `GPL-2.0-only` ([`LICENSE`](LICENSE)). Standalone build/packaging scripts (`tools/`, `scripts/`, `Makefile`) are licensed under `MIT` ([`LICENSE-MIT`](LICENSE-MIT)). See [`NOTICE`](NOTICE) for complete branch provenance and third-party header attributions.
 - **Compliance & Contributing**: Pure-source only (zero extracted `.dtb`/`.dtbo`/firmware blobs); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md).
-- **Non-Affiliation**: Independent open-source project, not affiliated with Xiaomi Corporation or any silicon vendor; hardware identifiers are used strictly for device compatibility.
+- **Non-Affiliation**: Independent open-source project, not affiliated with Xiaomi Corporation, X-Ring technologies Inc., Huawei Technologies Co., Ltd., OpenHarmony, HarmonyOS, or any silicon vendor; trademarks and hardware identifiers are used strictly for device compatibility.

@@ -1,0 +1,79 @@
+Hi-Jiajun/xiaomi-dijun-devicetree - License, Branch Provenance & Attribution Notice
+
+1. Primary Licenses
+   - DeviceTree sources (`dts-current/`, `dts-reconstructed/`, `dts/` on
+     `hyperos-2-6.6-oss`), `include/dt-bindings/`, kernel configs, plain-text
+     symbol tables (`symvers/`, `vendor-modules.symvers`), and kernel patches
+     (on `custom-6.18`) are licensed under GNU General Public License, version 2
+     only (`GPL-2.0-only`). See root `LICENSE`.
+   - Standalone build, diff, and packaging scripts (`tools/`, `scripts/`,
+     `Makefile`) are licensed under the MIT License (see `LICENSE-MIT`,
+     `Copyright (c) 2026 PaeoniaOS Contributors`).
+
+2. Verified Branch Provenance Matrix
+   This repository intentionally separates official MiCode-derived GPL-2.0
+   sources from clean pure-source hardware topology / reconstructed DTS
+   branches maintained for user-owned devices:
+
+   - Official MiCode GPL-2.0 Derived Branch (orphan git history):
+     - `hyperos-2-6.6-oss`: Derived from official public
+       `MiCode/Xiaomi_Kernel_OpenSource` (`dijun-v-oss`, Linux 6.6.30-android15,
+       modular SoC `.dtsi` and board overlays).
+
+   - Clean Hardware Topology / Reconstructed Pure-Source DTS Branches:
+     - `main` (default): Active HyperOS 4 (`OS4.0.5.0`, Linux 6.18.21 /
+       6.18.32-4k) pure-source DeviceTree, `dt-bindings/xring/`, KMI `.symvers`,
+       and 19-module topology contract.
+     - `hyperos-3-6.6` (orphan git history): HyperOS 3 (`OS3.0.304.0`,
+       Linux 6.6.118-android15-4k) pure-source `base.dts` and 8 `dtbo/*.dts`
+       files.
+     - `hyperos-4-6.18` (common ancestor with `main`: `9315087`): HyperOS 4
+       (`OS4.0.0.19`, `OS4.0.4.0`, `OS4.0.5.0`) pure-source DeviceTrees, GKI
+       KMI `.config`, and `symvers/` tables.
+     - `custom-6.18` (common ancestor with `main`: `9315087`, derived from
+       `hyperos-4-6.18`): Custom Linux `6.18.32 -> 6.18.67-4k` LTS kernel
+       adaptation stack, `LZ4P-Ultra` optimization patches, and pure-text
+       `anykernel3/` template.
+
+3. Verified Third-Party Copyright Notices (`main` branch `include/dt-bindings/`)
+   Transcribed strictly from verbatim headers in `include/dt-bindings/`:
+
+   - X-Ring technologies Inc. (`GPL-2.0` / `GPL-2.0-only`, 13 files):
+     - 3 files (`xr-usb-combophy.h`, `xr-usb-hsphy.h`, `xr-usb-reset.h`):
+       Copyright (C) 2022-2023, X-Ring technologies Inc., All rights reserved.
+     - 9 files under `include/dt-bindings/xring/platform-specific/`:
+       Copyright (C) 2022-2025, X-Ring technologies Inc., All rights reserved.
+     - `include/dt-bindings/xring/platform-specific/common/tsens/vsens.h`:
+       Copyright (C) 2024-2024, X-Ring technologies Inc., All rights reserved.
+
+   - XRing Technologies Co., Ltd. (`GPL-2.0` / `GPL-2.0-only`, 10 files):
+     - 9 files (`memlat_define.h`, `xr_reset_common.h`, `vote_mng_define.h`,
+       `xr-clk-vote.h`, `xr-clock-base.h`, `xr-heaps-dts.h`, `xr-o1-clock.h`,
+       `xr_thermal.h`, `xring_dt_debug.h`):
+       Copyright (c) 2023-2023 XRing Technologies Co., Ltd.
+     - `include/dt-bindings/xring/xr_thermal_cdev.h`:
+       Copyright (c) 2024-2024 XRing Technologies Co., Ltd.
+
+   - Upstream Linux Binding Headers:
+     - `include/dt-bindings/input/linux-event-codes.h`:
+       Copyright (c) 1999-2002 Vojtech Pavlik;
+       Copyright (c) 2015 Hans de Goede <hdegoede@redhat.com>
+     - `include/dt-bindings/sound/madera.h`:
+       Copyright (C) 2016-2017 Cirrus Logic, Inc. and Cirrus Logic
+       International Semiconductor Ltd.
+     - `include/dt-bindings/spmi/spmi.h`:
+       Copyright (c) 2013, The Linux Foundation. All rights reserved.
+     - `include/dt-bindings/thermal/thermal.h`:
+       Copyright (C) 2013 Texas Instruments
+
+4. Zero Proprietary Binary Hosting
+   This repository contains zero extracted `.dtb`, `.dtbo`, `.ko`, or firmware
+   binaries. All binary targets are compiled locally from pure-UTF-8 text
+   sources via `dtc`.
+
+5. Non-Affiliation & Trademark Notice
+   This is an independent open-source repository and is not affiliated with,
+   endorsed by, or sponsored by Xiaomi Corporation, X-Ring technologies Inc.,
+   Huawei Technologies Co., Ltd., OpenHarmony, HarmonyOS, or any silicon vendor.
+   All trademarks, OS names, and hardware identifiers are referenced solely for
+   device compatibility and interoperability identification.
