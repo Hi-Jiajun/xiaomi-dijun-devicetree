@@ -21,6 +21,10 @@
 | **`hyperos-4-6.18`** | 小米澎湃 OS 4（`OS4.0.0.19 ~ 4.0.5.0`） | Linux `6.18.21` / `6.18.32-4k` | 完整收录 `OS4` 三个小版本（`4.0.0.19`、`4.0.4.0`、`4.0.5.0`）纯文本设备树、原厂 GKI KMI `.config` 与 `symvers/` 符号基线 |
 | **`custom-6.18`** | 自编通用增强内核分支 | Linux `6.18.32 -> 6.18.67-4k` LTS | 派生自 `hyperos-4-6.18`：含 `6.18.32 -> 6.18.65` 上游回移补丁参考（`patches/00-upstream-lts/`），并已演进至 `Linux 6.18.67-4k` LTS 主线（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`），以及 `LZ4P-Ultra` ZRAM/EROFS 加速、`ARMv9.2-A + ThinLTO`、护盘锁、独立 `dt-bindings` 与纯文本 `AnyKernel3` 模板 |
 
+> **分支来源区分声明**：
+> - **官方 `MiCode` GPL-2.0 源码派生分支**（独立孤立历史）：`hyperos-2-6.6-oss` 直接整理自 [`MiCode/Xiaomi_Kernel_OpenSource`（`dijun-v-oss`）](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/dijun-v-oss)。
+> - **面向用户自有设备的干净硬件拓扑/DTS 整理分支**：`main`（默认）、`hyperos-3-6.6`（独立孤立历史）、`hyperos-4-6.18`（与 `main` 共享基线提交 `9315087`）以及 `custom-6.18`（与 `main` 共享基线提交 `9315087`，派生自 `hyperos-4-6.18`）。完整分支溯源与头文件第三方版权归属见 [`NOTICE`](NOTICE)。
+
 ---
 
 ## 2. 板级 DTBO 命中关系
@@ -50,6 +54,6 @@ make verify     # 执行合规门禁与 DTB/DTBO 完整编译校验
 
 ## 5. 开源许可与合规
 
-- 设备树源码、`include/dt-bindings/` 与内核补丁遵循 `GPL-2.0-only`（见 [`LICENSE`](LICENSE)）；独立构建与打包辅助脚本遵循 `MIT`（见 [`LICENSE-MIT`](LICENSE-MIT)）。
+- 设备树源码、`include/dt-bindings/` 与内核补丁遵循 `GPL-2.0-only`（见 [`LICENSE`](LICENSE)）；独立构建与打包辅助脚本遵循 `MIT`（见 [`LICENSE-MIT`](LICENSE-MIT)）。完整分支来源区分与头文件第三方版权归属见 [`NOTICE`](NOTICE)。
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何提取自固件的 `.dtb`/`.dtbo`/二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
-- **非官方声明**：本项目为独立开源社区维护，与小米科技及各芯片厂商无隶属或背书关系，文中型号与代号仅用于硬件兼容说明。
+- **非官方声明**：本项目为独立开源社区维护，与小米科技、玄戒科技、华为、OpenHarmony、HarmonyOS 及各芯片厂商无隶属或背书关系，文中商标与型号仅用于硬件兼容说明。
